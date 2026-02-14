@@ -23,23 +23,23 @@
 
 #define VERSION 1.3
 
-#define NUM_NETWORK_TESTS 8
+#define NUM_NETWORK_TESTS 2
 
 /* loop counts for the various tests */
 #define NUM_LAT_TESTS 10000
 #define NUM_LAT_RANDS 30
 #define NUM_LAT_ITERS 200
-#define NUM_BW_TESTS 10000
-#define NUM_BW_RANDS 30
-#define NUM_BW_ITERS 8
+#define NUM_BW_TESTS 1
+#define NUM_BW_RANDS 3000
+#define NUM_BW_ITERS 1
 #define NUM_ALLREDUCE_TESTS 100000
 #define NUM_ALLREDUCE_ITERS 200
 #define NUM_A2A_TESTS 10000
 #define NUM_A2A_ITERS 64
 
 /* test specific tuning */
-#define BW_MSG_COUNT 16384
-#define BW_OUTSTANDING 8
+#define BW_MSG_COUNT 2048
+#define BW_OUTSTANDING 3000
 #define A2A_MSG_COUNT 512
 
 CommTest_t network_tests_list[NUM_NETWORK_TESTS];
@@ -146,14 +146,23 @@ int main(int argc, char* argv[])
      init_rma(&test_config, test_comm);
 
      /* set the order of tests to run */
-     network_tests_list[0] = P2P_LATENCY;
-     network_tests_list[1] = RMA_LATENCY;
-     network_tests_list[2] = P2P_BANDWIDTH;
-     network_tests_list[3] = RMA_BANDWIDTH;
-     network_tests_list[4] = P2P_NEIGHBORS;
-     network_tests_list[5] = P2P_BANDWIDTH_NAT;
-     network_tests_list[6] = ALLREDUCE_LATENCY;
-     network_tests_list[7] = A2A_BANDWIDTH;
+    //  network_tests_list[0] = P2P_LATENCY;
+    //  network_tests_list[1] = RMA_LATENCY;
+    //  network_tests_list[2] = P2P_BANDWIDTH;
+    //  network_tests_list[3] = RMA_BANDWIDTH;
+    //  network_tests_list[4] = P2P_NEIGHBORS;
+    //  network_tests_list[5] = P2P_BANDWIDTH_NAT;
+    //  network_tests_list[6] = ALLREDUCE_LATENCY;
+    //  network_tests_list[7] = A2A_BANDWIDTH;
+
+     network_tests_list[0] = P2P_BANDWIDTH;
+     network_tests_list[1] = P2P_BANDWIDTH;
+    //  network_tests_list[2] = P2P_BANDWIDTH;
+    //  network_tests_list[3] = P2P_BANDWIDTH;
+    //  network_tests_list[4] = P2P_BANDWIDTH;
+    //  network_tests_list[5] = P2P_BANDWIDTH;
+    //  network_tests_list[6] = P2P_BANDWIDTH;
+    //  network_tests_list[7] = P2P_BANDWIDTH;
 
      if (test_config.myrank == 0) {
           printf("Network Tests v%3.1f\n", VERSION);
